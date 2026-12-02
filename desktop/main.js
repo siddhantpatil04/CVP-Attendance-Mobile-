@@ -2,10 +2,11 @@
 // Opens the app in its own big window (always the DESKTOP layout: left menu, wide pages).
 //  - If app-config.json has a "url" (your Netlify address) the app loads from there, so every desktop is always up to date.
 //  - Otherwise it runs the copy of the website that is packed inside this program.
-const { app, BrowserWindow, Menu, session, shell } = require('electron');
+const { app, BrowserWindow, Menu, Notification, session, shell } = require('electron');
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
+const { setupReportFolder } = require('./downloads');
 
 let cfg = {};
 try { cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'app-config.json'), 'utf8')); } catch { /* no config */ }
@@ -61,6 +62,8 @@ if (!app.requestSingleInstanceLock()) {
   });
   app.whenReady().then(() => {
     Menu.setApplicationMenu(null);
+    app.setAppUserModelId('com.cvpatil.attendance.desktop');   // name shown on the Windows notification
+    setupReportFolder({ app, session: session.defaultSession, shell, Notification });   // Desktop\Attendance Report\<date>
     session.defaultSession.setPermissionRequestHandler((_wc, permission, cb) => cb(['geolocation', 'media', 'notifications', 'clipboard-read'].includes(permission)));
     createWindow();
     app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });

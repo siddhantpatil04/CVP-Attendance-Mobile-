@@ -112,6 +112,9 @@ Deno.serve(async (req) => {
         const { error: upErr } = await admin.from('profiles').update({
           username, full_name: fullName, department, role,
           shift_start: shiftStart, shift_end: shiftEnd, site_employee: site, active: true,
+          // the sign-up trigger runs before the e-mail is marked confirmed and files the account as "Pending", which hides it
+          // from every employee list. An account made by Admin / HR is always approved.
+          approval_status: 'Approved', reg_submitted: true,
         }).eq('id', created.user.id);
         if (upErr) {
           await admin.auth.admin.deleteUser(created.user.id); // roll back

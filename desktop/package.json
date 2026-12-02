@@ -15,6 +15,7 @@
     "productName": "CVP Attendance",
     "files": [
       "main.js",
+      "downloads.js",
       "app-config.json",
       "web/**/*"
     ],
