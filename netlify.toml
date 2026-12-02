@@ -7,10 +7,20 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
 
 # Every page loads the app
 [[redirects]]
   from   = "/*"
   to     = "/index.html"
   status = 200
+
+# Always load the newest page and service worker
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
