@@ -1,21 +1,21 @@
-# Netlify build settings for CVP Attendance (web / iPhone / Android browser version)
-# This file overrides the settings in the Netlify dashboard.
+# Netlify settings for the CVP Attendance WEB app (Expo web export)
+# app/src is stored as src.tar.gz (keeps the repo under GitHub upload limit of 100 files)
+# Netlify builds from the "app" folder and publishes app/dist.
 [build]
   base    = "app"
-  # app/src is stored as src.tar.gz (keeps the repo under GitHub's 100-files-per-upload limit)
   command = "tar -xzf src.tar.gz && npx expo export -p web"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22"
 
-# Every page loads the app
+# Single-page app: every route opens index.html
 [[redirects]]
-  from   = "/*"
-  to     = "/index.html"
+  from = "/*"
+  to = "/index.html"
   status = 200
 
-# Always load the newest page and service worker
+# Do not cache index.html / service worker, cache built assets for a long time
 [[headers]]
   for = "/index.html"
   [headers.values]
@@ -24,3 +24,7 @@
   for = "/sw.js"
   [headers.values]
     Cache-Control = "no-cache"
+[[headers]]
+  for = "/_expo/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
