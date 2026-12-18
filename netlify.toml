@@ -1,6 +1,5 @@
 # Netlify settings for the CVP Attendance WEB app (Expo web export)
-# app/src is stored as src.tar.gz (keeps the repo under GitHub upload limit of 100 files)
-# Netlify builds from the "app" folder and publishes app/dist.
+# app/src is stored as src.tar.gz (keeps the repo under the GitHub upload limit of 100 files)
 [build]
   base    = "app"
   command = "tar -xzf src.tar.gz && npx expo export -p web"
@@ -9,13 +8,11 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Single-page app: every route opens index.html
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
 
-# Do not cache index.html / service worker, cache built assets for a long time
 [[headers]]
   for = "/index.html"
   [headers.values]
