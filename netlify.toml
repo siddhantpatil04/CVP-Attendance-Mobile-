@@ -1,5 +1,3 @@
-# Netlify settings for the CVP Attendance WEB app (Expo web export)
-# app/src is stored as src.tar.gz (keeps the repo under the GitHub upload limit of 100 files)
 [build]
   base    = "app"
   command = "tar -xzf src.tar.gz && npx expo export -p web"

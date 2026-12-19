@@ -9,8 +9,8 @@
                                       "distribution":  "internal",
                                       "environment":  "development",
                                       "env":  {
-                                                  "EXPO_PUBLIC_SUPABASE_URL":  "https://sqnsevxtjxdysnifzvxo.supabase.co",
-                                                  "EXPO_PUBLIC_SUPABASE_ANON_KEY":  "sb_publishable_C_wrbvQBae6zjW0A6BcRnw_Ckb4vKhj"
+                                                  "EXPO_PUBLIC_SUPABASE_URL":  "https://maplcomtujwfbcchcnbz.supabase.co",
+                                                  "EXPO_PUBLIC_SUPABASE_ANON_KEY":  "sb_publishable_tdyAxgZEnCRMuu-c39AUMw_hU6LADx3"
                                               }
                                   },
                   "preview":  {
@@ -21,8 +21,8 @@
                                               },
                                   "environment":  "preview",
                                   "env":  {
-                                              "EXPO_PUBLIC_SUPABASE_URL":  "https://sqnsevxtjxdysnifzvxo.supabase.co",
-                                              "EXPO_PUBLIC_SUPABASE_ANON_KEY":  "sb_publishable_C_wrbvQBae6zjW0A6BcRnw_Ckb4vKhj"
+                                              "EXPO_PUBLIC_SUPABASE_URL":  "https://maplcomtujwfbcchcnbz.supabase.co",
+                                              "EXPO_PUBLIC_SUPABASE_ANON_KEY":  "sb_publishable_tdyAxgZEnCRMuu-c39AUMw_hU6LADx3"
                                           }
                               },
                   "production":  {
@@ -32,8 +32,8 @@
                                                  },
                                      "environment":  "production",
                                      "env":  {
-                                                 "EXPO_PUBLIC_SUPABASE_URL":  "https://sqnsevxtjxdysnifzvxo.supabase.co",
-                                                 "EXPO_PUBLIC_SUPABASE_ANON_KEY":  "sb_publishable_C_wrbvQBae6zjW0A6BcRnw_Ckb4vKhj"
+                                                 "EXPO_PUBLIC_SUPABASE_URL":  "https://maplcomtujwfbcchcnbz.supabase.co",
+                                                 "EXPO_PUBLIC_SUPABASE_ANON_KEY":  "sb_publishable_tdyAxgZEnCRMuu-c39AUMw_hU6LADx3"
                                              }
                                  }
               },

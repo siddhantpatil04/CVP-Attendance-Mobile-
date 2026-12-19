@@ -1,6 +1,6 @@
 {
   "name": "cvp-attendance-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "CVP Attendance desktop app (Windows)",
   "author": "C. V. Patil & Associates",
   "main": "main.js",
